@@ -46,19 +46,20 @@ export async function getSessionToken(turnstileToken) {
 }
 
 /**
- * Request encrypted payload envelope for a seed using session auth.
- * @param {number} seed
+ * Request encrypted payload envelope for a wallpaper using session auth. The style and format of the
+ * wallpaper change how often its testimony carries the next path.
+ * @param {{ seed: number, styleId: string, formatId: string }} render
  * @param {string} sessionToken
- * @returns {Promise<{ alg: string, iter: number, salt_b64: string, iv_b64: string, ct_b64: string }>}
+ * @returns {Promise<{ alg: string, tool: string, enc: string, meta: string }>}
  */
-export async function getEncryptedEnvelope(seed, sessionToken) {
+export async function getEncryptedEnvelope({ seed, styleId, formatId }, sessionToken) {
   const response = await fetch(`${BACKEND_BASE_URL}/payload`, {
     method: "POST",
     headers: {
       "content-type": "application/json",
       authorization: `Bearer ${sessionToken}`,
     },
-    body: JSON.stringify({ seed }),
+    body: JSON.stringify({ seed, style: styleId, format: formatId }),
   });
 
   const data = await parseJsonResponse(response);

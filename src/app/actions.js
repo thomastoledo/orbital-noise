@@ -160,7 +160,7 @@ export function createDownloadAction({
         level: "trace",
         tag: "download",
       });
-      const envelope = await getEncryptedEnvelope(render.seed, auth.sessionToken);
+      const envelope = await getEncryptedEnvelope(render, auth.sessionToken);
       appendLog("Metadata response received. Envelope ready for injection.", {
         level: "trace",
         tag: "download",
