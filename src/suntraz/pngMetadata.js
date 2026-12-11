@@ -1,5 +1,5 @@
-import extractChunksImport from "https://cdn.jsdelivr.net/npm/png-chunks-extract/+esm";
-import encodeChunksImport from "https://cdn.jsdelivr.net/npm/png-chunks-encode/+esm";
+import extractChunksImport from "png-chunks-extract";
+import encodeChunksImport from "png-chunks-encode";
 
 const extractChunks = extractChunksImport?.default ?? extractChunksImport;
 const encodeChunks = encodeChunksImport?.default ?? encodeChunksImport;
@@ -9,8 +9,8 @@ const textEncoder = new TextEncoder();
 /**
  * Decoder note:
  * 1) Extract PNG iTXt chunk with keyword "suntraz"
- * 2) Parse JSON envelope ({ alg, iter, salt_b64, iv_b64, ct_b64 })
- * 3) Derive key with PBKDF2-SHA256 and decrypt ct with AES-256-GCM using the passphrase
+ * 2) Parse the JSON envelope built by the backend ({ alg, tool, enc, meta })
+ * 3) Decrypt `enc` with the passphrase (see the backend's payloadEncryptor)
  */
 
 /**

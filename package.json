@@ -10,6 +10,8 @@
     "lightningcss": "^1.30.2"
   },
   "dependencies": {
+    "png-chunks-encode": "1.0.0",
+    "png-chunks-extract": "1.0.0",
     "statello": "^0.0.6"
   }
 }
